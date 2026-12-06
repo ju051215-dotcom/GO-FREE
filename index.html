@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GOFREE 磁吸隨行杯套</title>
+<meta name="description" content="GOFREE 磁吸隨行杯套，五種顏色。扣上背帶，把雙手還給自由。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 日系戶外生活誌，安靜、有陽光、有風；不是賣場。
+   IDEA: 一本旅途隨身的配色手帳——五色杯套沿著弧線排開，選中的那一色染滿整個舞台。
+   PICTURE: 弧形排列的五色商品照，主打曜石黑在正中；換色時新顏色從中心以圓形擴散。
+   COLOUR and TYPE: 奶油白紙面＋森林綠，舞台色跟著商品色；Noto Sans TC 900 標題、Archivo 數字與英文。
+   LAYOUT: 首屏標題在上、弧線商品在中、色名與購買在下；功能區釘選翻面，情境橫向滑動，選購格、雙入組合、FAQ、頁尾。 */
+:root{color-scheme:light dark;--bg:light-dark(#f3ede2,#151912);--paper:light-dark(#fbf8f2,#1e231b);--ink:light-dark(#1f251c,#ece6d8);--mute:light-dark(#5d6456,#a9ae9f);--line:light-dark(rgba(31,37,28,.14),rgba(236,230,216,.16));--forest:#3e5a33;--sage:#a9bb92;--sky:#8fb6d6;--sun:#d4ab63;--stage:#2b2e29;--sink:#f3ede2;--ease:cubic-bezier(.22,.8,.24,1);--u:min(100vw/1440,100svh/900)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html.pale{--sink:#22271f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2.5px solid var(--sun);outline-offset:3px}
+.en{font-family:Archivo,"Noto Sans TC",sans-serif}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2.t{font-weight:900;font-size:clamp(32px,4.2vw,52px);line-height:1.12;margin:0 0 14px;text-wrap:balance;letter-spacing:.01em}
+.lede{color:var(--mute);max-width:34em;margin:0}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<style>
+.nav{position:fixed;top:12px;left:max(2.5vw,10px);right:max(2.5vw,10px);z-index:50;display:flex;align-items:center;gap:16px;height:56px;padding:0 10px 0 20px;border-radius:99px;background:color-mix(in srgb,var(--paper) 78%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 6px 24px rgba(30,40,25,.10);transform:translateY(-140%);transition:transform .9s cubic-bezier(.22,.9,.24,1)}
+body.ready .nav{transform:none}
+.logo{font:900 20px/1 Archivo,sans-serif;letter-spacing:.02em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:50%;background:var(--forest);position:relative;flex:none}
+.logo i::after{content:"";position:absolute;inset:6px;border:2.2px solid #f3ede2;border-radius:50%}
+.links{display:flex;gap:4px;margin:0 auto;padding:0;list-style:none}
+.links a{display:block;padding:8px 14px;border-radius:99px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;transition:background .3s}
+.links a:hover,.links a.on{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.cartbtn{margin-left:auto;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 14px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px}
+.cartbtn svg{width:20px;height:20px}
+.badge{min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--sun);color:#1f251c;font:700 12px/22px Archivo,sans-serif;text-align:center;transform:scale(0)}
+.badge.has{transform:scale(1)}.badge:not(.has){display:none}.badge.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+.cartbtn.bump{animation:bump .32s ease-out}@keyframes bump{50%{transform:scale(1.14)}}
+@media(max-width:760px){.links{display:none}.nav{height:52px}}
+</style>
+<nav class="nav" aria-label="主選單">
+  <a class="logo" href="#top"><i></i>GOFREE.</a>
+  <ul class="links">
+    <li><a href="#colors">五色</a></li><li><a href="#features">功能</a></li><li><a href="#scenes">隨行日常</a></li><li><a href="#shop">選購</a></li><li><a href="#faq">常見問題</a></li>
+  </ul>
+  <button class="cartbtn" id="cartBtn" aria-label="開啟購物袋"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>購物袋<span class="badge" id="badge">0</span></button>
+</nav>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--stage);color:var(--sink);touch-action:pan-y}
+.reveal{position:absolute;inset:0;background:var(--rv,transparent);pointer-events:none}
+.rings{position:absolute;left:50%;top:52%;width:calc(2000*var(--u));aspect-ratio:1;transform:translate(-50%,-50%) scale(.85);opacity:0;background:repeating-radial-gradient(circle,rgba(255,255,255,.12) 0,rgba(255,255,255,.02) calc(40*var(--u)),rgba(255,255,255,.12) calc(80*var(--u)));-webkit-mask:radial-gradient(circle,#000 0 20%,rgba(0,0,0,.5) 32%,transparent 50%);mask:radial-gradient(circle,#000 0 20%,rgba(0,0,0,.5) 32%,transparent 50%);transition:opacity 1.1s ease-out,transform 1.1s ease-out;pointer-events:none}
+body.ready .rings{opacity:1;transform:translate(-50%,-50%)}
+.leaf{position:absolute;pointer-events:none;opacity:.5;color:var(--sink)}
+.htop{position:absolute;left:0;right:0;top:calc(96px + 2svh);text-align:center;padding:0 16px;z-index:5;pointer-events:none}
+.kick{font:700 13px/1 Archivo,sans-serif;letter-spacing:.18em;opacity:.8;margin:0 0 14px}
+.h1{font-weight:900;font-size:clamp(34px,4.6vw,64px);line-height:1.08;margin:0;letter-spacing:.02em}
+.hsub{margin:12px auto 0;opacity:.82;font-size:clamp(15px,1.25vw,18px)}
+.arc{position:absolute;inset:0;perspective:1500px;cursor:grab;z-index:3}
+body.dragging,body.dragging .arc{cursor:grabbing;user-select:none}
+.card{position:absolute;left:0;top:0;width:var(--cs);height:var(--cs);border-radius:calc(var(--cs)*.07);overflow:hidden;will-change:transform,opacity;box-shadow:0 30px 60px -24px rgba(10,14,8,.55),0 8px 18px -10px rgba(10,14,8,.35);background:#e9e2d4}
+.card img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.card .tag{position:absolute;left:12px;top:12px;padding:5px 11px;border-radius:99px;background:rgba(251,248,242,.88);color:#1f251c;font-size:12px;font-weight:700}
+.hbot{position:absolute;left:0;right:0;bottom:calc(28px + 1svh);z-index:5;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:0 max(4vw,18px)}
+.cname{margin:0;font-weight:900;font-size:clamp(34px,4.4vw,60px);line-height:1;display:flex;overflow:hidden;padding-bottom:.08em}
+.cname span{display:inline-block}
+.cen{font:700 13px/1 Archivo,sans-serif;letter-spacing:.18em;opacity:.75;margin:10px 0 16px}
+.buyrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{height:48px;padding:0 22px;border-radius:99px;border:0;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:10px;text-decoration:none;transition:transform .2s}
+.pill:hover{transform:translateY(-2px)}.pill:active{transform:scale(.96)}
+.pill.solid{background:var(--sink);color:var(--stage)}
+.pill.ghost{background:transparent;color:var(--sink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sink) 55%,transparent)}
+.price{font:700 15px/1 Archivo,sans-serif;opacity:.7}
+.hctl{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.count{font:900 clamp(64px,9vw,130px)/.8 Archivo,sans-serif;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--sink) 85%,transparent);transition:translate .38s cubic-bezier(.22,1,.36,1),opacity .38s}
+.count small{font-size:.28em;-webkit-text-stroke:1px;margin-left:6px}
+.count.out{translate:0 -10px;opacity:0;transition:translate .22s cubic-bezier(.5,0,.75,0),opacity .22s}
+.count.pre{translate:0 14px;opacity:0;transition:none}
+.ctl{display:flex;gap:8px;align-items:center}
+.rb{width:48px;height:48px;border-radius:50%;border:0;background:var(--sink);color:var(--stage);display:grid;place-items:center;box-shadow:0 6px 20px rgba(20,25,15,.18);transition:transform .2s}
+.rb:hover{transform:scale(1.08)}.rb:active{transform:scale(.94)}.rb svg{width:18px;height:18px}
+.auto{display:flex;align-items:center;gap:8px;height:44px;padding:0 6px;background:none;border:0;color:var(--sink);font:700 11px/1 Archivo,sans-serif;letter-spacing:.14em}
+.auto i{width:26px;height:26px;border-radius:50%;border:1.3px solid currentColor;display:grid;place-items:center}
+.auto svg{width:10px;height:10px}
+.fade{opacity:0;transition:opacity .6s ease}body.ready .fade{opacity:1}
+.dots{display:flex;gap:6px}
+.dots b{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px color-mix(in srgb,var(--sink) 70%,transparent);transition:transform .3s}
+.dots b.on{transform:scale(1.45)}
+@media(max-width:760px){.htop{top:84px}.hsub{display:none}.hbot{flex-direction:column;align-items:stretch;bottom:20px}.hctl{flex-direction:row;justify-content:space-between;align-items:center;order:-1}.count{font-size:54px}.cname{font-size:clamp(32px,10vw,44px)}.cen{margin:8px 0 12px}.auto span{display:none}}
+@media(max-height:620px) and (min-width:761px){.hsub{display:none}.count{font-size:64px}}
+</style>
+<header class="hero" id="colors" aria-roledescription="carousel" aria-label="五種顏色">
+  <a id="top"></a>
+  <div class="reveal" id="reveal"></div>
+  <div class="rings"></div>
+  <svg class="leaf" style="left:6%;top:18%;width:calc(90*var(--u))" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M10 50C14 24 30 10 52 8c-2 22-16 38-42 42z"/><path d="M10 50 40 20"/></svg>
+  <svg class="leaf" style="right:7%;top:30%;width:calc(70*var(--u));transform:rotate(60deg)" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M10 50C14 24 30 10 52 8c-2 22-16 38-42 42z"/><path d="M10 50 40 20"/></svg>
+  <div class="htop">
+    <p class="kick">CARRY LESS. LIVE MORE.</p>
+    <h1 class="h1">把雙手，還給自由。</h1>
+    <p class="hsub">磁吸隨行杯套，扣上背帶就出發。帶上喜歡的飲料，走向想去的地方。</p>
+  </div>
+  <div class="arc" id="arc"></div>
+  <div class="hbot">
+    <div>
+      <h2 class="cname" id="cname" aria-live="polite"></h2>
+      <p class="cen" id="cen"></p>
+      <div class="buyrow">
+        <button class="pill solid" id="heroAdd">加入購物袋 <span class="price en" id="heroPrice">NT$799</span></button>
+        <a class="pill ghost" href="#features">看看怎麼用</a>
+      </div>
+    </div>
+    <div class="hctl">
+      <div class="count en fade" id="count" style="transition-delay:.62s">01<small>/05</small></div>
+      <div class="ctl fade" style="transition-delay:.74s">
+        <div class="dots" id="dots"></div>
+        <button class="auto" id="auto" aria-pressed="true"><i id="autoI"></i><span>AUTOPLAY</span></button>
+        <button class="rb" id="prev" aria-label="上一個顏色"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
+        <button class="rb" id="next" aria-label="下一個顏色"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ FEATURES (pinned) ============ -->
+<style>
+.feat{height:420vh;background:var(--stage);color:var(--sink);position:relative}
+.pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:4vw;padding:80px max(5vw,18px) 40px;max-width:1440px;margin:0 auto}
+.fnum{position:absolute;left:46%;top:50%;transform:translate(-50%,-50%);font:900 clamp(200px,30vw,440px)/1 Archivo,sans-serif;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--sink) 30%,transparent);pointer-events:none;z-index:0}
+.ftxt{position:relative;z-index:2}
+.flabel{font:700 13px/1 Archivo,sans-serif;letter-spacing:.16em;opacity:.7;margin:0 0 18px}
+.fhead{font-weight:900;font-size:clamp(36px,5vw,72px);line-height:1.06;margin:0 0 18px;letter-spacing:.02em}
+.fbody{font-size:clamp(16px,1.3vw,19px);max-width:24em;opacity:.86;margin:0 0 30px}
+.xf{transition:translate .46s cubic-bezier(.22,1,.36,1),opacity .46s}
+.xf.out{translate:0 -10px;opacity:0;transition:translate .24s ease-in,opacity .24s}
+.xf.pre{translate:0 14px;opacity:0;transition:none}
+.steps{display:flex;gap:10px;flex-wrap:wrap}
+.steps button{width:60px;height:60px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--sink) 60%,transparent);background:transparent;color:var(--sink);display:grid;place-items:center;transition:background .3s,color .3s}
+.steps button svg{width:24px;height:24px}
+.steps button.on{background:var(--sink);color:var(--stage);border-color:var(--sink)}
+.fbar{height:2px;background:color-mix(in srgb,var(--sink) 20%,transparent);margin-top:26px;max-width:280px;border-radius:2px;overflow:hidden}
+.fbar i{display:block;height:100%;width:0;background:var(--sink)}
+.fstage{position:relative;z-index:1;perspective:1600px;display:grid;place-items:center;height:100%;max-height:640px}
+.flip{position:relative;width:min(100%,62svh,560px);aspect-ratio:1;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.37,0,.63,1)}
+.face{position:absolute;inset:0;border-radius:28px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 40px 70px -30px rgba(8,12,6,.6);background:#e9e2d4}
+.face.b{transform:rotateY(180deg)}
+.face img{width:100%;height:100%;object-fit:cover}
+.fshadow{position:absolute;bottom:2%;left:50%;width:60%;height:40px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(10,14,8,.35),transparent);filter:blur(6px);z-index:-1}
+.chip{position:absolute;right:0;bottom:16%;z-index:3;background:var(--paper);color:var(--ink);padding:12px 16px;border-radius:16px;font-size:14px;font-weight:700;box-shadow:0 18px 30px -16px rgba(0,0,0,.4);display:flex;gap:10px;align-items:center}
+.chip b{width:10px;height:10px;border-radius:50%;background:var(--sage)}
+@media(max-width:760px){.pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;gap:16px;padding-top:84px;padding-bottom:24px}.fhead{font-size:36px;margin-bottom:8px}.fbody{font-size:15px;margin-bottom:14px}.steps button{width:48px;height:48px}.fbar{display:none}.fstage{align-self:stretch}.flip{width:min(100%,44svh)}.fnum{top:62%;left:50%}.chip{right:0}}
+</style>
+<section class="feat" id="features" aria-label="產品功能">
+  <div class="pin">
+    <div class="fnum en xf" id="fnum">01</div>
+    <div class="ftxt">
+      <p class="flabel en xf" id="flabel">FEATURE 01 / 04</p>
+      <h2 class="fhead xf" id="fhead">磁吸快拆</h2>
+      <p class="fbody xf" id="fbody"></p>
+      <div class="steps" id="steps"></div>
+      <div class="fbar"><i id="fbar"></i></div>
+    </div>
+    <div class="fstage">
+      <div class="flip" id="flip">
+        <div class="face f"><img id="faceF" alt=""></div>
+        <div class="face b"><img id="faceB" alt=""></div>
+      </div>
+      <div class="chip" id="chip"><b></b><span id="chipT">背帶扣上即用</span></div>
+      <div class="fshadow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCENES ============ -->
+<style>
+.scenes{background:var(--bg)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.navbtns{display:flex;gap:8px}
+.navbtns button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);display:grid;place-items:center}
+.navbtns svg{width:18px;height:18px}
+.strip{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(5vw,16px) 8px;margin:0 calc(-1*max(5vw,16px))}
+.strip::-webkit-scrollbar{display:none}
+.scene{flex:0 0 min(78vw,620px);scroll-snap-align:center;position:relative;border-radius:26px;overflow:hidden;aspect-ratio:3/2;background:#cfd7c4}
+.scene img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.scene:hover img{transform:scale(1.04)}
+.scene figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 26px 22px;background:linear-gradient(transparent,rgba(15,20,12,.72));color:#f7f2e8}
+.scene h3{margin:0 0 4px;font-size:clamp(20px,2vw,26px);font-weight:900}
+.scene p{margin:0;font-size:15px;opacity:.9}
+.where{display:inline-block;font:700 12px/1 Archivo,sans-serif;letter-spacing:.12em;margin-bottom:10px;padding:6px 10px;border-radius:99px;background:rgba(247,242,232,.18);backdrop-filter:blur(6px)}
+.road{position:relative;min-height:min(78svh,700px);display:grid;align-items:end;color:#f7f2e8;overflow:hidden}
+.road img{position:absolute;inset:0;width:100%;height:115%;object-fit:cover;will-change:transform}
+.road::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,25,12,0) 35%,rgba(15,25,12,.62))}
+.road .wrap{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(40px,7vw,90px)}
+.road h2{font-weight:900;font-size:clamp(38px,6vw,84px);line-height:1.05;margin:0 0 12px;letter-spacing:.02em}
+.road p{margin:0 0 26px;font-size:clamp(16px,1.4vw,20px);opacity:.92}
+.road .pill{background:#f7f2e8;color:#1f251c}
+</style>
+<section class="band scenes" id="scenes" aria-label="隨行日常">
+  <div class="wrap">
+    <div class="shead rv">
+      <div><h2 class="t">湖畔、草原、海岸，<br>飲料都在手邊。</h2><p class="lede">不必一直找地方放杯子。扣在背包肩帶上，走路、拍照、看風景，雙手都是自己的。</p></div>
+      <div class="navbtns"><button id="sPrev" aria-label="上一張情境"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button><button id="sNext" aria-label="下一張情境"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button></div>
+    </div>
+    <div class="strip" id="strip" tabindex="0" aria-label="情境照片，可左右滑動">
+      <figure class="scene"><img src="img/coast-cup.webp" alt="背包肩帶上的杯套裝著冰咖啡，遠方是海灣" loading="lazy"><figcaption><span class="where en">COAST</span><h3>海岸步道的冰咖啡</h3><p>爬上觀景台，杯子還穩穩掛在肩帶上。</p></figcaption></figure>
+      <figure class="scene"><img src="img/meadow.webp" alt="草原上的野餐墊、相機、草帽與掛著冰茶的背包" loading="lazy"><figcaption><span class="where en">MEADOW</span><h3>草原上的午後野餐</h3><p>背包靠著樹，冰茶就在伸手可及的地方。</p></figcaption></figure>
+      <figure class="scene"><img src="img/lake.webp" alt="湖畔木桌上的保溫杯、杯套與綁帶配件" loading="lazy"><figcaption><span class="where en">LAKESIDE</span><h3>湖畔木桌，全套上場</h3><p>杯套、磁吸背板、綁帶，攤開就是一套。</p></figcaption></figure>
+      <figure class="scene"><img src="img/strap.webp" alt="杯套與磁吸背板裝在綠色背包肩帶上" loading="lazy"><figcaption><span class="where en">TRAIL</span><h3>背帶一扣，立刻出發</h3><p>背板留在肩帶上，杯套隨時吸上、取下。</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="road" aria-label="品牌標語">
+  <img id="roadImg" src="img/road.webp" alt="綠蔭下沿著海岸彎曲的公路" loading="lazy">
+  <div class="wrap rv"><h2>下一站，隨心出發。</h2><p>你的飲料，你的步調，你的自由。</p><a class="pill" href="#shop">挑一個顏色</a></div>
+</section>
+
+<!-- ============ SHOP ============ -->
+<style>
+.shop{background:var(--bg)}
+.sh2{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.note{font-size:13px;color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;perspective:1200px}
+.pc{position:relative;border-radius:24px;background:var(--paper);padding:12px 12px 18px;transform-style:preserve-3d;transition:transform .15s,box-shadow .3s;box-shadow:0 1px 0 var(--line);opacity:0;translate:0 24px}
+.pc.in{opacity:1;translate:0;transition:transform .15s,box-shadow .3s,opacity .8s var(--ease),translate .8s var(--ease)}
+.pc:hover{box-shadow:0 24px 40px -18px rgba(40,30,20,.35)}
+.pc.live{box-shadow:0 0 0 2px var(--ink)}
+.pimg{border-radius:16px;overflow:hidden;aspect-ratio:1;background:#e9e2d4;transform:translateZ(30px)}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.pc.poke .pimg{animation:poke .5s}
+@keyframes poke{30%{transform:translateZ(30px) scale(1.06,.93)}60%{transform:translateZ(30px) scale(.97,1.04)}}
+.pmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding:0 4px}
+.pname{font-weight:900;font-size:18px;margin:0;line-height:1.2}
+.pen{font:700 11px/1 Archivo,sans-serif;letter-spacing:.14em;color:var(--mute);margin-top:5px;display:block}
+.sw{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.15)}
+.prow{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:0 4px}
+.pprice{font:700 16px/1 Archivo,sans-serif}
+.add{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;transform:translateZ(40px);transition:transform .2s}
+.add:hover{transform:translateZ(40px) scale(1.1)}.add svg{width:18px;height:18px}
+.ptag{position:absolute;left:22px;top:22px;transform:translateZ(50px);background:var(--sun);color:#1f251c;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+@media(max-width:900px){.grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px max(5vw,16px) 12px;margin:0 calc(-1*max(5vw,16px));scrollbar-width:none}.grid::-webkit-scrollbar{display:none}.pc{flex:0 0 min(68vw,300px);scroll-snap-align:center}}
+</style>
+<section class="band shop" id="shop" aria-label="選購">
+  <div class="wrap">
+    <div class="sh2 rv">
+      <div><h2 class="t">五種顏色，<br>挑一個陪你出門。</h2><p class="lede">黑色是我們的主打色，耐髒好搭；另外四色取自森林、湖面、岩石與沙丘。</p></div>
+      <p class="note">頁面價格、規格為示意，正式數據以上市版本為準。</p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ============ BUNDLE ============ -->
+<style>
+.bundle{background:#1c2419;color:#efe9dc;position:relative;overflow:hidden}
+.bwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center}
+.bundle h2{font-weight:900;font-size:clamp(34px,4.6vw,62px);line-height:1.08;margin:0 0 14px}
+.bundle h2 em{font-style:normal;display:inline-grid;place-items:center;width:1.2em;height:1.15em;border-radius:.22em;background:#efe9dc;color:#1c2419;font-family:Archivo,sans-serif;font-size:.86em;vertical-align:.05em}
+.bundle .lede{color:#b9bfae}
+.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:30px 0 24px}
+.th{background:none;border:0;padding:0;text-align:center;color:inherit;position:relative}
+.th span{display:block;aspect-ratio:1;border-radius:16px;overflow:hidden;transition:transform .25s;box-shadow:0 0 0 1px rgba(239,233,220,.14)}
+.th:hover span{transform:translateY(-4px)}
+.th img{width:100%;height:100%;object-fit:cover}
+.th small{display:block;margin-top:8px;font-size:13px;font-weight:700}
+.th i{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;background:#efe9dc;color:#1c2419;font:700 12px/24px Archivo,sans-serif;font-style:normal;transform:scale(0);transition:transform .25s}
+.th i.on{transform:scale(1)}
+.buy{height:56px;width:100%;max-width:420px;border:0;border-radius:99px;background:#efe9dc;color:#1c2419;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:12px;transition:opacity .3s,background .3s}
+.buy:disabled{opacity:.38;cursor:not-allowed}.buy.done{background:var(--sun);opacity:1}
+.buy s{opacity:.55;font:500 14px Archivo,sans-serif}.buy b{font:700 16px Archivo,sans-serif;opacity:.8}
+.glow{position:relative;aspect-ratio:1;width:min(100%,560px);margin:0 auto}
+.glow::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--g,rgba(212,171,99,.7)) 0,color-mix(in srgb,var(--g,rgba(212,171,99,.7)) 45%,transparent) 32%,transparent 68%);transition:background .4s}
+.glow.pulse::before{animation:gl .6s}@keyframes gl{from{opacity:.55}to{opacity:1}}
+.slot{position:absolute;width:38%;aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center}
+.slot:nth-child(1){left:31%;top:46%}.slot:nth-child(2){left:69%;top:56%}
+.slot .im{position:absolute;inset:0;border-radius:22px;overflow:hidden;opacity:0;transform:translateY(-30px) scale(.8);transition:opacity .55s var(--ease),transform .55s var(--ease);box-shadow:0 30px 50px -20px rgba(0,0,0,.6)}
+.slot.full .im{opacity:1;transform:none}
+.slot:nth-child(1).full .im{transform:rotate(-6deg)}.slot:nth-child(2).full .im{transform:rotate(5deg)}
+.slot .im img{width:100%;height:100%;object-fit:cover}
+.slot .x{position:relative;z-index:2;width:48px;height:48px;border-radius:50%;border:2px solid #efe9dc;background:#1c2419;color:#efe9dc;display:grid;place-items:center;transition:transform .45s var(--ease)}
+.slot .x svg{width:16px;height:16px}
+.slot.full .x{transform:translate(0,calc(-1*var(--lift,110px))) scale(.85)}
+.slot.empty .x svg{transform:rotate(45deg)}
+.slot .lb{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-size:14px;font-weight:700;opacity:0;transition:opacity .4s}.slot.full .lb{opacity:1}
+@media(max-width:760px){.bwrap{grid-template-columns:1fr}.glow{width:min(100%,380px);order:-1}.thumbs{gap:8px}.th small{font-size:11px}.buy{max-width:none}}
+</style>
+<section class="band bundle" id="bundle" aria-label="雙入組合">
+  <div class="wrap bwrap">
+    <div class="rv">
+      <h2>挑 <em>2</em> 色組合<br>現省 NT$200</h2>
+      <p class="lede">一個給自己，一個送旅伴；或是背包、單車各放一個。點下方顏色放進組合，按 × 拿掉。</p>
+      <div class="thumbs" id="thumbs"></div>
+      <button class="buy" id="buy" disabled>再選 2 個</button>
+    </div>
+    <div class="glow" id="glow"><div class="slot empty" data-i="0"></div><div class="slot empty" data-i="1"></div></div>
+  </div>
+</section>
+
+<!-- ============ SPECS + FAQ ============ -->
+<style>
+.faqb{background:var(--bg)}
+.fgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6vw}
+.spec{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+.spec th,.spec td{text-align:left;padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.spec th{font-weight:700;width:7.5em;color:var(--mute)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;font-weight:700;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:8px;top:50%;width:14px;height:14px;margin-top:-7px;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 22px;color:var(--mute);max-width:40em}
+@media(max-width:820px){.fgrid{grid-template-columns:1fr}}
+</style>
+<section class="band faqb" id="faq" aria-label="規格與常見問題">
+  <div class="wrap fgrid">
+    <div class="rv">
+      <h2 class="t">規格</h2>
+      <p class="note">以下為示意規格，正式數據以上市版本為準。</p>
+      <table class="spec"><tbody>
+        <tr><th>材質</th><td>鋁合金本體，陽極處理表面</td></tr>
+        <tr><th>結構</th><td>杯環與底座可向內折疊，收起後扁平</td></tr>
+        <tr><th>安裝</th><td>磁吸背板＋快拆卡扣，可搭配綁帶固定</td></tr>
+        <tr><th>適用</th><td>手搖飲杯、冰咖啡杯、一般保溫杯</td></tr>
+        <tr><th>顏色</th><td>曜石黑、森林綠、湖夜藍、岩石灰、沙丘金</td></tr>
+        <tr><th>內容物</th><td>杯套本體、磁吸背板、綁帶</td></tr>
+      </tbody></table>
+    </div>
+    <div class="rv">
+      <h2 class="t">常見問題</h2>
+      <details><summary>可以裝在哪些背包上？</summary><p>只要肩帶或背帶有一段平整的織帶，就能用磁吸背板或附贈綁帶固定。單車把手、嬰兒推車、露營椅也可以用綁帶加裝。</p></details>
+      <details><summary>走路時杯子會不會晃出來？</summary><p>杯環托住杯身、底座承接杯底，正常步行很穩。爬坡、跑步或飲料裝很滿時，建議蓋好杯蓋。</p></details>
+      <details><summary>不用的時候怎麼收？</summary><p>把杯環和底座往內折起，杯套就變成扁平的一片，可以留在背帶上，也可以從磁吸背板取下放進口袋。</p></details>
+      <details><summary>五個顏色的功能一樣嗎？</summary><p>一樣。五色只有表面顏色不同，結構、尺寸與配件完全相同。</p></details>
+      <details><summary>什麼時候可以正式購買？</summary><p>目前是品牌網站原型，尚未開放結帳。購物袋功能可以先試用，正式上市時間會再公布。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<style>
+footer{background:var(--forest);color:#efe9dc;padding:56px max(5vw,16px) 40px}
+.fw{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+footer .logo{color:#efe9dc;font-size:30px}footer .logo i{background:#efe9dc}footer .logo i::after{border-color:var(--forest)}
+footer p{margin:10px 0 0;opacity:.8}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}footer nav a{color:#efe9dc;text-decoration:none;opacity:.85}
+.fine{margin-top:36px;padding-top:20px;border-top:1px solid rgba(239,233,220,.2);font-size:13px;opacity:.7}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="fw">
+      <div><a class="logo" href="#top"><i></i>GOFREE.</a><p>Carry less. Live more. 把雙手，還給自由。</p></div>
+      <nav aria-label="頁尾"><a href="#colors">五色</a><a href="#features">功能</a><a href="#scenes">隨行日常</a><a href="#shop">選購</a><a href="#faq">常見問題</a></nav>
+    </div>
+    <p class="fine">此為品牌網站原型：價格、規格為暫定，尚未串接金流、物流與訂單系統。© 2026 GOFREE</p>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<style>
+.scrim{position:fixed;inset:0;background:rgba(15,20,12,.4);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--paper);color:var(--ink);z-index:81;transform:translateX(105%);transition:transform .45s var(--ease);display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.15)}
+body.cart-open .scrim{opacity:1;pointer-events:auto}body.cart-open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font-size:20px;font-weight:900}
+.close{width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,var(--ink) 8%,transparent);display:grid;place-items:center}
+.items{flex:1;overflow-y:auto;padding:8px 22px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.it img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.it h4{margin:0;font-size:15px}.it .en{font-size:14px;color:var(--mute)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:none;font-size:16px;line-height:1}
+.qty span{min-width:22px;text-align:center;font:700 14px Archivo,sans-serif}
+.empty{text-align:center;color:var(--mute);padding:60px 10px}
+.df{padding:20px 22px 26px;border-top:1px solid var(--line)}
+.sum{display:flex;justify-content:space-between;font-weight:700;margin-bottom:14px}.sum b{font:700 20px Archivo,sans-serif}
+.checkout{width:100%;height:52px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px}
+.clear{width:100%;height:44px;margin-top:8px;border:0;background:none;color:var(--mute);text-decoration:underline}
+.msg{font-size:14px;color:var(--mute);margin:10px 0 0;min-height:1.4em}
+.flyer{position:fixed;z-index:70;pointer-events:none;border-radius:14px;overflow:hidden;box-shadow:0 10px 14px rgba(0,0,0,.25)}
+.flyer img{width:100%;height:100%;object-fit:cover}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="購物袋" aria-hidden="true">
+  <div class="dh"><h3>購物袋</h3><button class="close" id="close" aria-label="關閉購物袋"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div>
+  <div class="items" id="items"></div>
+  <div class="df"><div class="sum"><span>小計</span><b id="subtotal">NT$0</b></div><button class="checkout" id="checkout">前往結帳</button><button class="clear" id="clear">清空購物袋</button><p class="msg" id="msg"></p></div>
+</aside>
+
+<script>
+{
+const C=[
+ {id:'black',zh:'曜石黑',en:'OBSIDIAN BLACK',stage:'#2b2e29',sw:'#1e1f20',img:'img/black.webp',tag:'主打色',alt:'曜石黑杯套與磁吸背板，放在木桌上'},
+ {id:'green',zh:'森林綠',en:'FOREST GREEN',stage:'#55643f',sw:'#4d5b37',img:'img/green.webp',alt:'森林綠杯套'},
+ {id:'navy',zh:'湖夜藍',en:'LAKE NAVY',stage:'#34425c',sw:'#2f3b55',img:'img/navy.webp',alt:'湖夜藍杯套'},
+ {id:'titan',zh:'岩石灰',en:'STONE GREY',stage:'#bfb9ae',sw:'#8d8a85',img:'img/titan.webp',pale:1,alt:'岩石灰杯套'},
+ {id:'champ',zh:'沙丘金',en:'DUNE GOLD',stage:'#dcc9a5',sw:'#c4ad86',img:'img/champ.webp',pale:1,alt:'沙丘金杯套'}];
+const PRICE=799,BUNDLE=1398,N=5,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),root=document.documentElement,fmt=n=>'NT$'+n.toLocaleString('en-US'),mod=(a,n)=>((a%n)+n)%n,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const hero=$('#colors'),arc=$('#arc');
+
+/* ---- cubic-bezier solver ---- */
+function bez(x1,y1,x2,y2){const A=(a,b)=>1-3*b+3*a,B=(a,b)=>3*b-6*a,Cc=a=>3*a,f=(t,a,b)=>((A(a,b)*t+B(a,b))*t+Cc(a))*t,d=(t,a,b)=>3*A(a,b)*t*t+2*B(a,b)*t+Cc(a);
+ return x=>{if(x<=0)return 0;if(x>=1)return 1;let t=x;for(let i=0;i<8;i++){const e=f(t,x1,x2)-x,s=d(t,x1,x2);if(Math.abs(e)<1e-5)break;if(Math.abs(s)<1e-6)break;t-=e/s}return f(cl(t),y1,y2)}}
+const glide=bez(.25,.75,.2,1),entry=bez(.16,1,.3,1);
+
+/* ---- hero arc ---- */
+const S=[[0,0,1,0,0],[300,34,.74,5,-16],[545,84,.62,9,-26],[770,150,.54,13,-32],[960,232,.47,16,-38]];
+const POOL=9,cards=[];
+for(let i=0;i<POOL;i++){const d=document.createElement('div');d.className='card';d.innerHTML='<img alt="" draggable="false"><span class="tag" hidden></span>';arc.appendChild(d);cards.push({el:d,img:d.firstChild,tag:d.lastChild,j:null})}
+let pos=-2.6,target=0,cur=0,tw=null,W=0,H=0,u=1,phone=false;
+function measure(){W=hero.clientWidth;H=hero.clientHeight;phone=W<761;u=phone?Math.min(W/560,H/980):Math.min(W/1440,H/900);
+ const cs=phone?Math.min(400*u,H*.36):Math.min(400*u,H*.4);arc.style.setProperty('--cs',cs+'px')}
+function slot(k){const a=Math.min(Math.abs(k),4),i=Math.floor(a),f=a-i,A=S[i],B=S[Math.min(i+1,4)],s=k<0?-1:1,L=n=>A[n]+(B[n]-A[n])*f;
+ return{a,dx:L(0)*s,dy:L(1),sc:L(2),rz:L(3)*s,ry:L(4)*s}}
+function renderArc(now){
+ const cx=W/2,cy=phone?H*.47:H*.53,base=Math.floor(pos)-4,cs=parseFloat(arc.style.getPropertyValue('--cs'));
+ const f0=phone?1.35:2.3,f1=phone?2.0:2.95;
+ cards.forEach((c,i)=>{const j=base+i,k=j-pos,s=slot(k),ci=mod(j,N);
+  if(c.j!==j){c.j=j;c.el.dataset.j=j;const col=C[ci];if(c.img.getAttribute('src')!==col.img){c.img.src=col.img;c.img.alt=col.alt}c.tag.hidden=!col.tag;c.tag.textContent=col.tag||''}
+  const b=RM?0:Math.sin(now/4600*Math.PI*2+1.37*j),fl=(.5*b+.5)*9*u;
+  const op=s.a<=f0?1:Math.max(0,1-(s.a-f0)/(f1-f0));
+  c.el.style.opacity=op;c.el.style.visibility=op<.01?'hidden':'visible';c.el.style.zIndex=100-Math.round(s.a*10);
+  c.el.style.transform=`translate3d(${cx+s.dx*u*(phone?1.02:1)-cs/2}px,${cy+s.dy*u-fl-cs/2}px,${-s.a*60}px) rotateZ(${s.rz+.4*b}deg) rotateY(${s.ry}deg) scale(${s.sc})`;
+ })}
+function goTo(t,dur){t=Math.round(t);const from=pos,dist=Math.abs(t-from);
+ if(dur==null)dur=650+160*Math.max(0,dist-1);if(RM)dur=0;
+ const ni=mod(t,N),dir=t>target?1:-1,changed=ni!==cur;target=t;
+ tw={from,to:t,t0:performance.now(),dur,ease:glide,fired:!changed,dir,ni};
+ if(dur===0){pos=t;tw=null;if(changed)setColor(ni,dir)}}
+
+/* ---- colour change ---- */
+const cname=$('#cname'),cen=$('#cen'),count=$('#count'),reveal=$('#reveal');let rvA=null;
+function letters(el,txt,inDir){el.innerHTML='';[...txt].forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch;el.appendChild(s);
+ if(inDir!=null&&!RM)s.animate([{transform:`translateY(${110*inDir}%)`,opacity:0},{transform:'none',opacity:1}],{duration:620,delay:120+22*i,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'})})}
+function applyStage(i){const c=C[i];root.style.setProperty('--stage',c.stage);root.classList.toggle('pale',!!c.pale);root.style.setProperty('--sink',c.pale?'#22271f':'#f3ede2')}
+function finishReveal(){if(!rvA)return;applyStage(rvA.i);reveal.style.setProperty('--rv','transparent');reveal.style.webkitMaskImage=reveal.style.maskImage='';rvA=null}
+function setColor(i,dir){const old=cur;cur=i;const c=C[i];
+ // reveal circle
+ finishReveal();
+ if(RM){applyStage(i)}else{const cx=W/2,cy=phone?H*.47:H*.53,R=1.45*Math.max(Math.hypot(cx,cy),Math.hypot(W-cx,cy),Math.hypot(cx,H-cy),Math.hypot(W-cx,H-cy));
+  reveal.style.setProperty('--rv',c.stage);rvA={i,t0:performance.now(),R,cx,cy}}
+ // pale switch for text happens with stage; name letters
+ const oldSp=[...cname.children];
+ if(!RM&&oldSp.length){oldSp.forEach((s,k)=>s.animate([{transform:'none',opacity:1},{transform:`translateY(${-110*dir}%)`,opacity:0}],{duration:300,delay:11*k,easing:'cubic-bezier(.45,0,.75,.3)',fill:'forwards'}));
+  setTimeout(()=>{letters(cname,c.zh,dir)},300+11*oldSp.length)}else letters(cname,c.zh);
+ cen.textContent=c.en+(c.tag?' · '+c.tag:'');
+ // counter
+ if(RM){count.firstChild.nodeValue='0'+(i+1)}else{count.classList.add('out');setTimeout(()=>{count.firstChild.nodeValue='0'+(i+1);count.classList.remove('out');count.classList.add('pre');requestAnimationFrame(()=>requestAnimationFrame(()=>count.classList.remove('pre')))},280)}
+ document.querySelectorAll('#dots b').forEach((b,k)=>b.classList.toggle('on',k===i));
+ document.querySelectorAll('.pc').forEach((p,k)=>p.classList.toggle('live',k===i));
+ hero.setAttribute('aria-label','五種顏色，目前：'+c.zh);
+}
+$('#dots').innerHTML=C.map((c,i)=>`<b style="--c:${c.sw}" title="${c.zh}"></b>`).join('');
+
+/* ---- input ---- */
+let lastAct=performance.now(),auto=!RM,heroVis=1;
+const act=()=>lastAct=performance.now();
+function step(n){act();goTo(target+n)}
+$('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1);
+const autoBtn=$('#auto'),autoI=$('#autoI');
+function paintAuto(){autoBtn.setAttribute('aria-pressed',auto);autoI.innerHTML=auto?'<svg viewBox="0 0 10 10" fill="currentColor"><rect x="1.5" y="1" width="2.4" height="8" rx="1"/><rect x="6.1" y="1" width="2.4" height="8" rx="1"/></svg>':'<svg viewBox="0 0 10 10" fill="currentColor"><path d="M2.5 1.2v7.6L8.6 5z"/></svg>'}
+autoBtn.onclick=()=>{auto=!auto;act();paintAuto()};paintAuto();
+new IntersectionObserver(e=>heroVis=e[0].intersectionRatio,{threshold:[0,.5,.6,1]}).observe(hero);
+addEventListener('keydown',e=>{if(heroVis<.5||e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let drag=null,vel=0;
+arc.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x0:e.clientX,p0:pos,on:false,lx:e.clientX,lt:performance.now(),id:e.pointerId};vel=0;act()});
+arc.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x0;
+ if(!drag.on){if(Math.abs(dx)<=6)return;drag.on=true;tw=null;finishReveal();arc.setPointerCapture(drag.id);document.body.classList.add('dragging')}
+ const slotPx=300*u*(phone?1.02:1);pos=drag.p0-dx/slotPx;const now=performance.now(),dt=Math.max(1,now-drag.lt),v=-(e.clientX-drag.lx)/slotPx/dt;vel+=(v-vel)*.4;drag.lx=e.clientX;drag.lt=now;act()});
+function release(e,cancel){if(!drag)return;const d=drag;drag=null;document.body.classList.remove('dragging');
+ if(!d.on){if(!cancel){const c=e.target.closest('.card');if(c)goTo(+c.dataset.j)}return}
+ if(cancel&&Math.abs(pos-Math.round(pos))<.02){pos=Math.round(pos);return}
+ const to=Math.round(pos+cl(vel*220,-2,2));goTo(to,Math.max(380,650*Math.min(1,Math.abs(to-pos)+.35)));act()}
+arc.addEventListener('pointerup',e=>release(e,false));arc.addEventListener('pointercancel',e=>release(e,true));
+$('#heroAdd').onclick=e=>{addItem(C[cur].id,1);fly([hero.querySelector(`.card[data-j="${Math.round(pos)}"] img`)||e.currentTarget])};
+
+/* ---- features ---- */
+const F=[
+ {h:'磁吸快拆',b:'磁吸背板固定在背帶上，杯套靠近就吸住，快拆卡扣一按即取下。單手就能完成。',img:'img/strap.webp',chip:'背帶扣上即用',
+  i:'<path d="M6 4v8a6 6 0 0 0 12 0V4"/><path d="M6 4h4v8M18 4h-4v8"/>'},
+ {h:'一折即收',b:'杯環與底座向內折起，收成扁平的一片。留在背帶上不佔位，取下也能放進口袋。',img:'img/titan.webp',chip:'收起後扁平',
+  i:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 12h14M9 8l3-3 3 3M9 16l3 3 3-3"/>'},
+ {h:'鋁合金本體',b:'金屬本體陽極處理，觸感細緻，不怕日曬和小雨。五個顏色，同樣耐用。',img:'img/navy.webp',chip:'五色同規格',
+  i:'<path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/>'},
+ {h:'背上就走',b:'冰咖啡、手搖飲、保溫杯都托得住。爬坡、拍照、看海，飲料一直在手邊。',img:'img/coast-cup.webp',chip:'走到哪喝到哪',
+  i:'<circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2-6-3-3 2-5 3 3 3 1M12 15l3 2 1 4"/>'}];
+$('#steps').innerHTML=F.map((f,i)=>`<button data-i="${i}" aria-label="功能 ${i+1}：${f.h}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${f.i}</svg></button>`).join('');
+const feat=$('#features'),flip=$('#flip'),faceF=$('#faceF'),faceB=$('#faceB');
+let fStep=-1,fAng=0;
+function xfade(el,fn){if(RM){fn();return}el.classList.add('out');setTimeout(()=>{fn();el.classList.remove('out');el.classList.add('pre');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.remove('pre')))},280)}
+function setStep(s){if(s===fStep)return;const first=fStep<0,dir=s>fStep?1:-1;fStep=s;const f=F[s];
+ document.querySelectorAll('#steps button').forEach((b,i)=>b.classList.toggle('on',i===s));
+ if(first){faceF.src=f.img;faceF.alt=f.h}else{fAng+=180*dir;const back=mod(Math.round(fAng/180),2)===1,face=back?faceB:faceF;face.src=f.img;face.alt=f.h;flip.style.transform=`rotateY(${fAng}deg)`}
+ const go=()=>{xfade($('#fhead'),()=>$('#fhead').textContent=f.h);xfade($('#fbody'),()=>$('#fbody').textContent=f.b);xfade($('#flabel'),()=>$('#flabel').textContent=`FEATURE 0${s+1} / 04`);xfade($('#fnum'),()=>$('#fnum').textContent='0'+(s+1));$('#chipT').textContent=f.chip};
+ first?($('#fhead').textContent=f.h,$('#fbody').textContent=f.b,$('#chipT').textContent=f.chip):setTimeout(go,RM?0:270)}
+$('#steps').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,r=feat.getBoundingClientRect(),span=feat.offsetHeight-innerHeight;scrollTo({top:scrollY+r.top+span*(i+.5)/4,behavior:RM?'auto':'smooth'})};
+setStep(0);
+
+/* ---- scenes ---- */
+const strip=$('#strip');const sc=d=>{const w=strip.querySelector('.scene').offsetWidth+20;strip.scrollBy({left:d*w,behavior:RM?'auto':'smooth'})};
+$('#sPrev').onclick=()=>sc(-1);$('#sNext').onclick=()=>sc(1);
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();sc(1)}if(e.key==='ArrowLeft'){e.preventDefault();sc(-1)}});
+const road=$('#roadImg');
+
+/* ---- shop ---- */
+const plus='<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3v12M3 9h12"/></svg>';
+$('#grid').innerHTML=C.map((c,i)=>`<article class="pc${i===0?' live':''}" data-i="${i}">${c.tag?`<span class="ptag">${c.tag}</span>`:''}<div class="pimg"><img src="${c.img}" alt="${c.alt}" loading="lazy"></div><div class="pmeta"><div><h3 class="pname">${c.zh}</h3><span class="pen">${c.en}</span></div><span class="sw" style="background:${c.sw}"></span></div><div class="prow"><span class="pprice">${fmt(PRICE)}</span><button class="add" aria-label="加入一個${c.zh}到購物袋">${plus}</button></div></article>`).join('');
+const fine=matchMedia('(pointer:fine)').matches;
+document.querySelectorAll('.pc').forEach((p,i)=>{
+ if(fine&&!RM){p.addEventListener('pointermove',e=>{const r=p.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;p.style.transform=`translateY(-8px) rotateX(${-y*12}deg) rotateY(${x*12}deg)`});p.addEventListener('pointerleave',()=>p.style.transform='')}
+ p.querySelector('.add').onclick=()=>{addItem(C[i].id,1);fly([p.querySelector('.pimg img')])};
+});
+// fix shortest-path selection from shop image click
+document.querySelectorAll('.pc .pimg').forEach((el,i)=>el.onclick=()=>{const p=el.parentNode;p.classList.remove('poke');void p.offsetWidth;p.classList.add('poke');let d=mod(i-cur,N);if(d>2)d-=N;if(d)goTo(target+d)});
+
+/* ---- bundle ---- */
+const slots=[null,null];let touched=false;
+const glow=$('#glow'),slotEls=[...glow.querySelectorAll('.slot')];
+slotEls.forEach((s,k)=>{s.innerHTML=`<div class="im"><img alt=""></div><button class="x" aria-label="移除第 ${k+1} 個">${'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg>'}</button><span class="lb"></span>`;
+ s.querySelector('.x').onclick=()=>{touched=true;if(slots[k]==null){const i=slots.findIndex(v=>v==null);fill(cur)}else{slots[k]=null;paintBundle()}}});
+$('#thumbs').innerHTML=C.map((c,i)=>`<button class="th" data-i="${i}" aria-label="把${c.zh}放進組合"><span><img src="${c.img}" alt="" loading="lazy"></span><small>${c.zh}</small><i></i></button>`).join('');
+$('#thumbs').onclick=e=>{const b=e.target.closest('.th');if(!b)return;touched=true;fill(+b.dataset.i)};
+function fill(i){const k=slots.findIndex(v=>v==null);if(k<0){slots[1]=i}else slots[k]=i;paintBundle();const c=C[i].stage;glow.style.setProperty('--g',`color-mix(in srgb,${c} 72%,transparent)`);glow.classList.remove('pulse');void glow.offsetWidth;glow.classList.add('pulse')}
+function paintBundle(){slotEls.forEach((s,k)=>{const v=slots[k];s.classList.toggle('full',v!=null);s.classList.toggle('empty',v==null);s.style.setProperty('--lift',s.offsetWidth*.62+'px');if(v!=null){const im=s.querySelector('img');im.src=C[v].img;im.alt=C[v].zh;s.querySelector('.lb').textContent=C[v].zh}});
+ document.querySelectorAll('.th').forEach((t,i)=>{const n=slots.filter(v=>v===i).length,b=t.querySelector('i');b.classList.toggle('on',n>0);b.textContent=n>1?n:'✓'});
+ const left=slots.filter(v=>v==null).length,buy=$('#buy');if(buy.classList.contains('done'))return;
+ buy.disabled=left>0;buy.innerHTML=left?`再選 ${left} 個`:`加入雙入組合 <s>${fmt(PRICE*2)}</s><b>${fmt(BUNDLE)}</b>`}
+$('#buy').onclick=()=>{if(slots.includes(null))return;const pair=[...slots],imgs=slotEls.map(s=>s.querySelector('.im img'));
+ fly(imgs,()=>addItem('bundle:'+pair.join('-'),1));
+ setTimeout(()=>{slots[0]=slots[1]=null;const b=$('#buy');b.classList.add('done');b.disabled=false;b.textContent='已加入購物袋';paintBundle();setTimeout(()=>{b.classList.remove('done');paintBundle()},1600)},60)};
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();if(touched)return;[0,1].forEach((n,k)=>setTimeout(()=>{if(!touched)fill(mod(cur+n,N))},250+160*k))}},{threshold:.3}).observe($('#bundle'));
+paintBundle();
+
+/* ---- cart ---- */
+let cart={};try{cart=JSON.parse(localStorage.getItem('gofree-cart')||'{}')||{}}catch(e){cart={}}
+const info=k=>{if(k.startsWith('bundle:')){const [a,b]=k.slice(7).split('-').map(Number);if(!C[a]||!C[b])return null;return{name:'雙入組合',sub:C[a].zh+' ＋ '+C[b].zh,price:BUNDLE,img:C[a].img}}const c=C.find(c=>c.id===k);return c&&{name:'GOFREE 隨行杯套',sub:c.zh,price:PRICE,img:c.img}};
+function save(){try{localStorage.setItem('gofree-cart',JSON.stringify(cart))}catch(e){}}
+function paintCart(pop){let n=0,t=0,html='';for(const k in cart){const f=info(k);if(!f||cart[k]<1){delete cart[k];continue}n+=cart[k];t+=cart[k]*f.price;
+  html+=`<div class="it"><img src="${f.img}" alt=""><div><h4>${f.name}</h4><span class="en">${f.sub} · ${fmt(f.price)}</span></div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="減少">−</button><span>${cart[k]}</span><button data-k="${k}" data-d="1" aria-label="增加">+</button></div></div>`}
+ $('#items').innerHTML=html||'<p class="empty">購物袋還是空的。<br>挑一個顏色陪你出門吧。</p>';$('#subtotal').textContent=fmt(t);
+ const b=$('#badge');b.textContent=n;b.classList.toggle('has',n>0);if(pop&&n){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}save()}
+function addItem(k,q){cart[k]=(cart[k]||0)+q;if(RM)paintCart(true);else pendingPaint=true}
+let pendingPaint=false;
+$('#items').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;cart[b.dataset.k]+=+b.dataset.d;paintCart()};
+const drawer=$('#drawer'),open=o=>{document.body.classList.toggle('cart-open',o);drawer.setAttribute('aria-hidden',!o);$('#msg').textContent='';if(o)$('#close').focus()};
+$('#cartBtn').onclick=()=>open(true);$('#close').onclick=$('#scrim').onclick=()=>open(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+$('#clear').onclick=()=>{cart={};paintCart()};
+$('#checkout').onclick=()=>{$('#msg').textContent=Object.keys(cart).length?'這是品牌網站原型，尚未開放結帳。正式上市時會再通知。':'購物袋是空的。'};
+paintCart();
+
+/* ---- fly to cart ---- */
+function fly(srcs,done){const tgt=$('#cartBtn').getBoundingClientRect(),tx=tgt.left+tgt.width/2,ty=tgt.top+tgt.height/2;
+ if(RM){done&&done();paintCart(true);return}
+ let left=srcs.length;srcs.forEach((src,i)=>{const r=src.getBoundingClientRect();if(!r.width){if(--left===0){done&&done();paintCart(true)}return}
+  const f=document.createElement('div');f.className='flyer';Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  f.innerHTML=`<img src="${src.getAttribute('src')||''}" alt="">`;if(!src.getAttribute('src'))f.style.background='var(--sun)';document.body.appendChild(f);
+  const dx=tx-(r.left+r.width/2),dy=ty-(r.top+r.height/2),k=Math.min(.2,30/r.height),lift=Math.min(160,.35*Math.abs(dy)+60);
+  const a=f.animate([{transform:'none',opacity:1},{transform:`translate(${dx*.4}px,${dy*.4-lift}px) scale(${.45+k}) rotate(-10deg)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(${k}) rotate(-18deg)`,opacity:.15}],{duration:900,delay:120*i,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'});
+  a.onfinish=()=>{f.remove();const cb=$('#cartBtn');cb.classList.remove('bump');void cb.offsetWidth;cb.classList.add('bump');if(--left===0){done&&done();paintCart(true);pendingPaint=false}}})}
+
+/* ---- scroll reveal + nav ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const gio=new IntersectionObserver(es=>{if(es[0].isIntersecting){document.querySelectorAll('.pc').forEach((p,i)=>setTimeout(()=>p.classList.add('in'),RM?0:80*i));gio.disconnect()}},{threshold:.1});gio.observe($('#grid'));
+const secs=['colors','features','scenes','shop','faq'].map(id=>document.getElementById(id)),navA=[...document.querySelectorAll('.links a')];
+
+/* ---- frame loop ---- */
+function frame(now){
+ if(tw){const t=tw.dur?cl((now-tw.t0)/tw.dur):1;pos=tw.from+(tw.to-tw.from)*tw.ease(t);
+  if(!tw.fired&&t>=.12){tw.fired=true;setColor(tw.ni,tw.dir)}if(t>=1){pos=tw.to;tw=null}}
+ if(rvA){const t=cl((now-rvA.t0)/420),r=rvA.R*glide(t),f=Math.max(60,.35*r),m=`radial-gradient(circle at ${rvA.cx}px ${rvA.cy}px,#000 ${Math.max(0,r-f)}px,transparent ${r}px)`;reveal.style.webkitMaskImage=reveal.style.maskImage=m;if(t>=1)finishReveal()}
+ if(heroVis>0)renderArc(now);
+ if(auto&&!drag&&!tw&&heroVis>=.6&&!document.hidden&&document.body.classList.contains('ready')&&now-lastAct>3600){act();goTo(target+1)}
+ // features
+ const fr=feat.getBoundingClientRect();if(fr.top<innerHeight&&fr.bottom>0){const p=cl(-fr.top/(fr.height-innerHeight));setStep(Math.min(3,Math.floor(p*4)));$('#fbar').style.width=p*100+'%'}
+ // road parallax
+ const rr=road.parentNode.getBoundingClientRect();if(!RM&&rr.top<innerHeight&&rr.bottom>0){road.style.transform=`translateY(${-(1-(rr.bottom/(innerHeight+rr.height)))*12}%)`}
+ // nav active
+ let a=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)a=i});navA.forEach((l,i)=>l.classList.toggle('on',i===a));
+ requestAnimationFrame(frame)}
+measure();addEventListener('resize',()=>{measure();paintBundle()});
+letters(cname,C[0].zh);cen.textContent=C[0].en+' · 主打色';applyStage(0);
+requestAnimationFrame(()=>{document.body.classList.add('ready');if(RM)pos=0;else{tw={from:-2.6,to:0,t0:performance.now(),dur:1700,ease:entry,fired:true};target=0}act()});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
